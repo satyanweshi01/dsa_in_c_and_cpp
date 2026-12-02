@@ -8,15 +8,16 @@ class Rectangle //creating a class
         int length;
         int breadth;
     public:
-        Rectangle() //constructor
-        {
-            length = 0;
-            breadth = 0;
-        }
+        Rectangle(); //constructor
         Rectangle(int a, int b); //constructor overloading
         int area();
         void changeLength(int a);
 };
+Rectangle::Rectangle() //constructor
+{
+    this->length = 0;
+    this->breadth = 0;
+}
 Rectangle::Rectangle(int a, int b)
 {
     this->length = a;
@@ -42,5 +43,5 @@ int main()
 
 
     Rectangle r2;
-    cout<<r2.area()<<endl;
+    cout<<r2.area()<<"\n";
 }
