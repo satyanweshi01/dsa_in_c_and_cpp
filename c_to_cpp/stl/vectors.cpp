@@ -19,7 +19,7 @@ int main()
 
     cout << "last element - "<< v.back() <<endl;
 
-    for (vector<int>::iterator it = v.begin(); it != v.end(); it++)
+    for (; it != v.end(); it++)
     {
         cout << *(it) << " ";
     }
