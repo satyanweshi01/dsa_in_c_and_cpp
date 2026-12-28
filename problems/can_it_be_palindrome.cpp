@@ -8,19 +8,21 @@ bool canBePalindrome(const std::string& s) {
     int l = 0, r = str_len-1, flag = 0;
 
     while(l<r){
+        
         if(s[l] != s[r]) flag++;
+        if (flag>1) return false;
         l++;
         r--;
     }
 
-    if(flag>1) return false;
-    else return true;
+    return true;
 }
 
 
 int main(void){
     std::cout<<canBePalindrome("kajak");
     std::cout<<canBePalindrome("radkar");
+    std::cout<<canBePalindrome("hello");
 
     return 0;
 }
