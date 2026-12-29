@@ -7,7 +7,7 @@ bool checkPermutationInSubstring(const std::string& s1, const std::string& s2) {
     std::string target = s1;
     int targetLen = target.size();
 
-    std::map<char,int> m1;
+    std::unordered_map<char,int> m1;
     for (char i : target){
         if (m1[i] == 0) m1[i] = 1;
         else m1[i] += 1; 
@@ -15,7 +15,7 @@ bool checkPermutationInSubstring(const std::string& s1, const std::string& s2) {
     int l = 0, r=targetLen-1;
 
     while(r<s2.size()){
-        std::map<char,int> m2;
+        std::unordered_map<char,int> m2;
         for (int i = l; i<=r; i++){
             if (m2[s2[i]] == 0) m2[s2[i]] = 1;
             else m2[s2[i]] += 1; 
