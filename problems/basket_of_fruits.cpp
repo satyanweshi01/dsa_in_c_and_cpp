@@ -5,21 +5,21 @@ int totalFruit(std::vector<int>& fruits) {
     // Return the maximum number of fruits that can be picked
     
     std::map<int,int> m;
-
-    for(int i : fruits){
-        if(m[i] >= 1)m[i]++;
-        else m[i] = 1;
-    }
-
-    int ultimateMax = 0;
-
-    for (auto it = m.begin(); it != m.end() && std::next(it) != m.end(); ++it) {
-        auto next_it = std::next(it);
-        int sum = it->second + next_it->second;
-        if (ultimateMax<sum) ultimateMax = sum;
-    }
-    return ultimateMax; 
+    int l = 0 , r = 0, maxFruit = 0, treeSize = fruits.size(); // two pointer
     
+    while(r<treeSize){
+        m[fruits[r]]++;
+
+        while(m.size()>2){
+            m[fruits[l]]--;
+            if (m[fruits[l]] == 0) m.erase(fruits[l]);
+            l++;
+        }
+        maxFruit = std::max(maxFruit, r - l + 1);
+        r++;
+
+    }
+    return maxFruit;
 }
 
 
