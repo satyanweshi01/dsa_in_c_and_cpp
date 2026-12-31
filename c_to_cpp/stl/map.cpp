@@ -17,8 +17,7 @@ int main()
     cout << mp[3]<< endl; //key
     
     auto it = mp.find(1);
-    cout << it->first << "\n";
-    cout << it->second << "\n";
+    cout << it->first << " "<<it->second << "\n";
     
     
     map<pair<int,int>, int> pmp;
