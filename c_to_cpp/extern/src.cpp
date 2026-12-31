@@ -1,0 +1,1 @@
+int src_variable = 1000;
