@@ -3,20 +3,21 @@
 int hIndex(std::vector<int>& citations) {
     // citations: sorted vector of integers representing the number of citations per paper
     // Return the researcher's h-index
+    int n = citations.size();
+    int left = 0;
+    int right = n - 1;
 
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
 
-    int vec_size = citations.size();
-
-    if (vec_size == 1 && citations[0] == 0) return 0;
-    if (vec_size == 1) return 1;
-
-    int i;
-
-    for (i = 0; i<vec_size; i++){
-
-        if (citations[i] >= (vec_size-i)) break;
+        if (citations[mid] >= n - mid) {
+            right = mid - 1;  
+        } else {
+            left = mid + 1;  
+        }
     }
-    return vec_size-i;
+
+    return n - left;
 }
 
 int main(void){
